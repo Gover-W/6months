@@ -1,0 +1,607 @@
+/* ==========================================================================
+   ESTILOS GENERALES Y VARIABLES
+   ========================================================================== */
+:root {
+    --primary-color: #ff4b72;
+    --primary-hover: #e0395f;
+    --secondary-color: #ff7eb3;
+    --bg-gradient: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #feada6 100%);
+    --text-color: #2c2c2c;
+    --text-muted: #666;
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(255, 255, 255, 0.4);
+    --card-shadow: 0 15px 35px rgba(255, 75, 114, 0.2);
+    --font-heading: 'Dancing Script', cursive;
+    --font-body: 'Poppins', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ==========================================================================
+   FONDO DE CORAZONES FLOTANTES
+   ========================================================================== */
+.hearts-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.heart-particle {
+    position: absolute;
+    bottom: -50px;
+    color: rgba(255, 75, 114, 0.4);
+    animation: floatUp 8s linear infinite;
+    user-select: none;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+    }
+    20% {
+        opacity: 0.8;
+    }
+    80% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(-110vh) rotate(360deg) scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* ==========================================================================
+   PANTALLAS (SCREENS) Y TRANSICIONES
+   ========================================================================== */
+.screen {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 500px;
+    padding: 20px;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.screen.hidden {
+    display: none;
+    opacity: 0;
+    transform: scale(0.95);
+}
+
+.screen.active {
+    display: block;
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* ==========================================================================
+   PANTALLA 1: LOGIN CARD
+   ========================================================================== */
+.card-login {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: var(--card-shadow);
+    animation: fadeIn 0.8s ease;
+}
+
+.card-login .heart-icon {
+    font-size: 3.5rem;
+    margin-bottom: 10px;
+    animation: pulse 1.8s infinite;
+}
+
+.card-login h2 {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 8px;
+}
+
+.card-login p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-bottom: 25px;
+    line-height: 1.4;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 14px 20px;
+    font-size: 1.2rem;
+    letter-spacing: 4px;
+    text-align: center;
+    border: 2px solid #ffd1dc;
+    border-radius: 50px;
+    outline: none;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.input-group input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 15px rgba(255, 75, 114, 0.3);
+}
+
+.error-msg {
+    margin-top: 15px;
+    font-size: 0.85rem;
+    color: #d32f2f;
+    font-weight: 600;
+}
+
+.error-msg.hidden {
+    display: none;
+}
+
+.shake {
+    animation: shakeAnim 0.4s ease-in-out;
+}
+
+@keyframes shakeAnim {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-10px); }
+    40%, 80% { transform: translateX(10px); }
+}
+
+/* ==========================================================================
+   BOTONES
+   ========================================================================== */
+.btn {
+    border: none;
+    outline: none;
+    padding: 14px 28px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: var(--font-body);
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-primary {
+    width: 100%;
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    box-shadow: 0 8px 20px rgba(255, 75, 114, 0.35);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(255, 75, 114, 0.45);
+}
+
+.btn-secondary {
+    background: white;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.05);
+    width: 100%;
+}
+
+.btn-secondary:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(255, 75, 114, 0.3);
+}
+
+/* ==========================================================================
+   PANTALLA 2: CONTADOR Y MAIN
+   ========================================================================== */
+.main-container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    border-radius: 28px;
+    padding: 35px 25px;
+    text-align: center;
+    box-shadow: var(--card-shadow);
+    animation: fadeIn 0.8s ease;
+}
+
+.romantic-header {
+    margin-bottom: 25px;
+}
+
+.badge {
+    background: rgba(255, 75, 114, 0.15);
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: 0.8rem;
+    padding: 6px 16px;
+    border-radius: 50px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.romantic-header h1 {
+    font-family: var(--font-heading);
+    font-size: 2.8rem;
+    color: var(--primary-color);
+    margin: 12px 0 6px 0;
+    line-height: 1.1;
+}
+
+.romantic-header .subtitle {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* CONTADOR */
+.counter-card {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    padding: 20px 15px;
+    margin-bottom: 25px;
+    box-shadow: inset 0 0 10px rgba(255, 75, 114, 0.05);
+    border: 1px solid #ffe3ec;
+}
+
+.counter-card h3 {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.timer {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.time-box {
+    background: linear-gradient(145deg, #ffffff, #fff5f7);
+    border-radius: 14px;
+    padding: 12px 5px;
+    border: 1px solid #ffd1dc;
+    box-shadow: 0 4px 10px rgba(255, 75, 114, 0.1);
+}
+
+.time-box span {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    line-height: 1;
+}
+
+.time-box small {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-top: 4px;
+    display: block;
+}
+
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* ==========================================================================
+   MODALES (VENTANAS EMERGENTES)
+   ========================================================================== */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    transition: opacity 0.3s ease;
+}
+
+.modal.hidden {
+    display: none;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+}
+
+.modal-content {
+    position: relative;
+    background: white;
+    border-radius: 28px;
+    padding: 30px 20px;
+    width: 100%;
+    max-width: 520px;
+    z-index: 10;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    animation: popUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: #f1f1f1;
+    border: none;
+    font-size: 1.8rem;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    cursor: pointer;
+    color: #666;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close-btn:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+.modal-title {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    color: var(--primary-color);
+    text-align: center;
+    margin-bottom: 4px;
+}
+
+.modal-subtitle {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+/* ==========================================================================
+   CARRUSEL 3D CIRCULAR (VER RECUERDOS)
+   ========================================================================== */
+.carousel-container {
+    width: 100%;
+    height: 320px;
+    perspective: 1000px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.carousel-3d {
+    width: 200px;
+    height: 250px;
+    position: absolute;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.carousel-card {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    border: 4px solid white;
+    background: white;
+    user-select: none;
+}
+
+.card-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-inner img {
+    width: 100%;
+    height: 80%;
+    object-fit: cover;
+    border-radius: 12px 12px 0 0;
+}
+
+.card-caption {
+    height: 20%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-color);
+    text-align: center;
+    padding: 0 8px;
+}
+
+.carousel-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.carousel-btn {
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(255, 75, 114, 0.3);
+    transition: all 0.2s ease;
+}
+
+.carousel-btn:hover {
+    transform: scale(1.05);
+}
+
+/* ==========================================================================
+   CARTA ROMÁNTICA
+   ========================================================================== */
+.modal-letter {
+    background: transparent;
+    padding: 0;
+    box-shadow: none;
+    max-width: 550px;
+}
+
+.letter-paper {
+    background: #fffdf8;
+    background-image: radial-gradient(#f3e5d8 1px, transparent 0);
+    background-size: 24px 24px;
+    border-radius: 20px;
+    padding: 40px 30px;
+    border: 2px solid #f2dfce;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+    position: relative;
+}
+
+.stamp {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 1.8rem;
+    border: 2px dashed var(--primary-color);
+    padding: 5px 10px;
+    border-radius: 8px;
+    transform: rotate(8deg);
+    opacity: 0.85;
+}
+
+.letter-title {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    padding-right: 50px;
+}
+
+.letter-body {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: #4a4a4a;
+}
+
+.letter-body p {
+    margin-bottom: 15px;
+    text-indent: 10px;
+}
+
+.letter-signature {
+    margin-top: 30px;
+    text-align: right;
+}
+
+.signature-name {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-top: 5px;
+}
+
+/* ==========================================================================
+   ANIMACIONES KEYFRAMES
+   ========================================================================== */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popUp {
+    from { opacity: 0; transform: scale(0.85); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+    .screen {
+        padding: 12px;
+    }
+
+    .card-login, .main-container {
+        padding: 28px 18px;
+    }
+
+    .romantic-header h1 {
+        font-size: 2.2rem;
+    }
+
+    .time-box span {
+        font-size: 1.4rem;
+    }
+
+    .carousel-container {
+        height: 270px;
+    }
+
+    .carousel-3d {
+        width: 160px;
+        height: 210px;
+    }
+
+    .letter-paper {
+        padding: 30px 20px;
+    }
+
+    .letter-title {
+        font-size: 1.8rem;
+    }
+}

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz 6 Meses, Mi Amorcito</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Fondo de corazones flotantes -->
+    <div class="hearts-bg" id="hearts-container"></div>
+
+    <!-- PANTALLA 1: LOGIN -->
+    <section id="login-screen" class="screen active">
+        <div class="card-login">
+            <div class="heart-icon">💖</div>
+            <h2>Bienvenida, mi amor</h2>
+            <p>Ingresa la fecha en que nos hicimos novios <br><small>(DDMMAA)</small></p>
+            
+            <form id="login-form">
+                <div class="input-group">
+                    <input type="password" id="password-input" placeholder="••••••" autocomplete="off" maxlength="10">
+                </div>
+                <button type="submit" class="btn btn-primary">Ingresar 💕</button>
+            </form>
+            
+            <div id="error-message" class="error-msg hidden">
+                ❌ Entonces amor, ponte seria y pon la fecha que es...
+            </div>
+        </div>
+    </section>
+
+    <!-- PANTALLA 2: CONTADOR Y BOTONES PRINCIPALES -->
+    <section id="main-screen" class="screen hidden">
+        <div class="main-container">
+            <header class="romantic-header">
+                <span class="badge">Aniversario 6 Meses</span>
+                <h1>Feliz Aniversario, Mi Amorcito 💖</h1>
+                <p class="subtitle">Cada segundo a tu lado ha sido el regalo más hermoso de mi vida</p>
+            </header>
+
+            <!-- CONTADOR DE TIEMPO JUNTOS -->
+            <div class="counter-card">
+                <h3>Llevamos juntos:</h3>
+                <div class="timer" id="timer">
+                    <div class="time-box">
+                        <span id="days">0</span>
+                        <small>Días</small>
+                    </div>
+                    <div class="time-box">
+                        <span id="hours">00</span>
+                        <small>Horas</small>
+                    </div>
+                    <div class="time-box">
+                        <span id="minutes">00</span>
+                        <small>Minutos</small>
+                    </div>
+                    <div class="time-box">
+                        <span id="seconds">00</span>
+                        <small>Segundos</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOTONES DE ACCIÓN -->
+            <div class="action-buttons">
+                <button id="btn-memories" class="btn btn-secondary">
+                    <span class="btn-icon">📸</span> Ver recuerdos
+                </button>
+                <button id="btn-letter" class="btn btn-secondary">
+                    <span class="btn-icon">💌</span> Leer carta
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL 1: RECUERDOS (CARRUSEL 3D ROTATIVO EN CÍRCULO) -->
+    <div id="memories-modal" class="modal hidden">
+        <div class="modal-overlay" id="memories-overlay"></div>
+        <div class="modal-content modal-large">
+            <button class="close-btn" id="close-memories">&times;</button>
+            <h2 class="modal-title">Nuestros Recuerdos 📸✨</h2>
+            <p class="modal-subtitle">Haz clic en los botones o arrastra para ver nuestras fotos juntos</p>
+            
+            <!-- Carrusel 3D Circular -->
+            <div class="carousel-container">
+                <div class="carousel-3d" id="carousel-3d">
+                    <!-- 
+                        INSTRUCCIONES PARA EL USUARIO:
+                        Puedes agregar o cambiar los links de las imágenes abajo en src="...".
+                        También puedes cambiar la descripción o fecha en el texto.
+                    -->
+                    <div class="carousel-card">
+                        <div class="card-inner">
+                            <img src="recuerdos/foto1.jpg" alt="Recuerdo 1">
+                            <div class="card-caption">Nuestro primer momento juntos ❤️</div>
+                        </div>
+                    </div>
+                    <div class="carousel-card">
+                        <div class="card-inner">
+                            <img src="recuerdos/foto2.jpg" alt="Recuerdo 2">
+                            <div class="card-caption">Una sonrisa que me enamora 😍</div>
+                        </div>
+                    </div>
+                    <div class="carousel-card">
+                        <div class="card-inner">
+                            <img src="recuerdos/foto3.jpg" alt="Recuerdo 3">
+                            <div class="card-caption">Aventuras inolvidables</div>
+                        </div>
+                    </div>
+                    <div class="carousel-card">
+                        <div class="card-inner">
+                            <img src="recuerdos/foto4.jpg" alt="Recuerdo 4">
+                            <div class="card-caption">Días llenos de magia</div>
+                        </div>
+                    </div>
+                    <div class="carousel-card">
+                        <div class="card-inner">
+                            <img src="recuerdos/foto5.jpg" alt="Recuerdo 5">
+                            <div class="card-caption">Por muchos meses más juntos</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controles de navegación -->
+            <div class="carousel-controls">
+                <button id="carousel-prev" class="carousel-btn">❮ Anterior</button>
+                <button id="carousel-next" class="carousel-btn">Siguiente ❯</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: CARTA -->
+    <div id="letter-modal" class="modal hidden">
+        <div class="modal-overlay" id="letter-overlay"></div>
+        <div class="modal-content modal-letter">
+            <button class="close-btn" id="close-letter">&times;</button>
+            
+            <div class="letter-paper">
+                <div class="stamp">❤️</div>
+                <h2 class="letter-title">Para la persona más especial de mi vida...</h2>
+                
+                <div class="letter-body">
+                    <!-- 
+                        INSTRUCCIONES PARA EL USUARIO:
+                        Aquí puedes reemplazar este texto por tu carta personalizada.
+                    -->
+                    <p>Mi cachetona,</p>
+                    <p>
+                        Hoy cumplimos 6 meses desde aquel hermoso día en que decidimos empezar este camino juntos. 
+                        Parece que fue ayer cuando comenzamos a escribir nuestra historia, y cada día a tu lado ha sido 
+                        simplemente increíble.
+                    </p>
+                    <p>
+                        Gracias por tus sonrisas, tus abrazos y por hacer de mi mundo un lugar 
+                        mucho más bonito y lleno de luz. En este medio año he aprendido a amarte aún más de lo que jamás imaginé.
+                    </p>
+                    <p>
+                        Este es solo el comienzo de todo lo lindo que nos espera por vivir juntos. 
+                        Te amo con todo mi corazón.
+                    </p>
+                    
+                    <div class="letter-signature">
+                        <p>Con todo mi amor,</p>
+                        <p class="signature-name">Tu amorzote ❤️</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
